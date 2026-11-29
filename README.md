@@ -1,4 +1,6 @@
-# Khôi phục và dự báo nhiệt độ theo giờ tại Hà Nội
+# TemperSurvey
+
+Khôi phục và dự báo nhiệt độ theo giờ tại Hà Nội.
 
 Bài tập lớn môn Phương pháp tính của nhóm 5 người. Nhóm so sánh Lagrange, Newton, spline bậc ba và bình phương tối thiểu trên hai bài toán: điền dữ liệu nhiệt độ bị thiếu và dự báo nhiệt độ trong tương lai.
 
