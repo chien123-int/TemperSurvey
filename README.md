@@ -4,6 +4,11 @@ Khôi phục và dự báo nhiệt độ theo giờ tại Hà Nội.
 
 Bài tập lớn môn Phương pháp tính của nhóm 5 người. Nhóm so sánh Lagrange, Newton, spline bậc ba và bình phương tối thiểu trên hai bài toán: điền dữ liệu nhiệt độ bị thiếu và dự báo nhiệt độ trong tương lai.
 
+## Tài liệu nhóm
+
+- [Cẩm nang làm việc](docs/CAM_NANG.md) hướng dẫn lấy dữ liệu, dùng Git và bàn giao phần việc.
+- [Hồ sơ dự án](docs/DU_AN.md) ghi câu hỏi nghiên cứu, phạm vi, cách thực nghiệm và sản phẩm cần nộp.
+
 ## Dữ liệu
 
 Dự kiến dùng 120 ngày liên tục tại một điểm ở Hà Nội, từ 03/04/2026 đến 31/07/2026, theo giờ Việt Nam (UTC+7). Nếu đầy đủ, chuỗi có 2.880 mốc giờ. Xem [cấu trúc dữ liệu và cách bàn giao](data/README.md).
