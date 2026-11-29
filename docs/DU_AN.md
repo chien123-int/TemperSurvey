@@ -24,6 +24,16 @@ Chia theo thứ tự thời gian thành **80 ngày phát triển**, **20 ngày x
 
 Hai ca chạy thử ban đầu là **khôi phục một đoạn 3 giờ** và **dự báo trước 1 giờ**. Khi đánh giá chính thức, báo cáo **MAE và RMSE (°C)** theo từng kịch bản. Đo độ ổn định bằng mức biến động của MAE giữa các lần che hoặc giữa các ngày dự báo. Kết luận riêng theo từng nhiệm vụ dựa trên kết quả thu được.
 
+## Cấu trúc repo và luồng làm việc
+
+- **`data/`** chứa dữ liệu đầu vào. Lưu bản tải gốc là `hanoi_era5_raw.csv` và bản đã kiểm tra, có nhãn chia tập là `hanoi_hourly.csv`.
+- **`src/methods/`** chứa hàm của bốn phương pháp. Mỗi người phụ trách một phương pháp có thể viết vào một file Python riêng để TV5 dễ tích hợp.
+- **`notebooks/`** chứa Jupyter Notebook để đọc dữ liệu, gọi các hàm, chạy thực nghiệm và tính MAE, RMSE. TV5 dùng notebook chung để ghép phần việc của cả nhóm.
+- **`reports/`** chứa biểu đồ, bảng kết quả chọn lọc và bản báo cáo.
+- **`docs/`** chứa hồ sơ dự án và tài liệu hướng dẫn làm việc của nhóm.
+
+Luồng thực nghiệm đi từ dữ liệu trong `data/` qua các hàm trong `src/methods/`. Nhóm chạy các hàm từ `notebooks/` và lưu kết quả cần dùng cho báo cáo vào `reports/`. File `.gitkeep` là file giữ chỗ để Git theo dõi thư mục khi thư mục chưa có nội dung.
+
 ## Sản phẩm của nhóm
 
 - Dữ liệu theo giờ có ghi nguồn, thời gian khảo sát và quy tắc chia tập.
