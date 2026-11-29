@@ -1,3 +1,4 @@
+
 # Hồ sơ dự án TemperSurvey
 
 **Đề tài** · So sánh các phương pháp nội suy và xấp xỉ hàm trong khôi phục và dự báo nhiệt độ theo giờ tại Hà Nội.
