@@ -1,0 +1,23 @@
+{
+  "source_file": "open-meteo-21.00N105.75E18m (1)(1).csv",
+  "total_rows": 2880,
+  "date_start": "2026-04-03 00:00:00",
+  "date_end": "2026-07-31 23:00:00",
+  "split_rows": {
+    "train": 1920,
+    "valid": 480,
+    "test": 480
+  },
+  "forecast_sample_rows": {
+    "train": 5657,
+    "valid": 1337,
+    "test": 1337
+  },
+  "reconstruction_masking": {
+    "M1_sparse": "~10% isolated random points",
+    "M2_3h": "30 blocks x 3 hours",
+    "M3_6h": "15 blocks x 6 hours",
+    "M4_12h": "8 blocks x 12 hours"
+  },
+  "note": "scoring-only columns must not be used as inputs"
+}
