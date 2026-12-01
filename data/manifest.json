@@ -14,10 +14,73 @@
     "test": 1337
   },
   "reconstruction_masking": {
-    "M1_sparse": "~10% isolated random points",
-    "M2_3h": "30 blocks x 3 hours",
-    "M3_6h": "15 blocks x 6 hours",
-    "M4_12h": "8 blocks x 12 hours"
+    "M1_sparse": "10% isolated random points, never the first or last hour of a split",
+    "M2_3h": "blocks of exactly 3 hours, 30 per 480 hours",
+    "M3_6h": "blocks of exactly 6 hours, 15 per 480 hours",
+    "M4_12h": "blocks of exactly 12 hours, 8 per 480 hours"
   },
-  "note": "scoring-only columns must not be used as inputs"
+  "note": "scoring-only columns must not be used as inputs",
+  "mask_generation": {
+    "script": "src/data/make_masks.py",
+    "seed": 20260403,
+    "min_known_hours_between_blocks_and_from_split_edges": 6,
+    "counts": {
+      "M1_sparse": {
+        "train": {
+          "masked_hours": 192,
+          "runs": 192
+        },
+        "valid": {
+          "masked_hours": 48,
+          "runs": 48
+        },
+        "test": {
+          "masked_hours": 48,
+          "runs": 48
+        }
+      },
+      "M2_3h": {
+        "train": {
+          "masked_hours": 360,
+          "runs": 120
+        },
+        "valid": {
+          "masked_hours": 90,
+          "runs": 30
+        },
+        "test": {
+          "masked_hours": 90,
+          "runs": 30
+        }
+      },
+      "M3_6h": {
+        "train": {
+          "masked_hours": 360,
+          "runs": 60
+        },
+        "valid": {
+          "masked_hours": 90,
+          "runs": 15
+        },
+        "test": {
+          "masked_hours": 90,
+          "runs": 15
+        }
+      },
+      "M4_12h": {
+        "train": {
+          "masked_hours": 384,
+          "runs": 32
+        },
+        "valid": {
+          "masked_hours": 96,
+          "runs": 8
+        },
+        "test": {
+          "masked_hours": 96,
+          "runs": 8
+        }
+      }
+    }
+  }
 }
