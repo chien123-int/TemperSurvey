@@ -1,0 +1,177 @@
+{
+  "selection_split": "valid",
+  "selection_metric": "MAE (°C)",
+  "selection_rule": "Một cấu hình cho mỗi kịch bản và phương pháp. Newton dùng cấu hình Lagrange.",
+  "grid": {
+    "nodes": [
+      4,
+      6,
+      8
+    ],
+    "forecast_stride_hours": [
+      1,
+      24
+    ],
+    "least_squares_degree": [
+      1,
+      2,
+      3
+    ]
+  },
+  "scenarios": {
+    "M1_sparse": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 6,
+        "stride": 1,
+        "degree": 2
+      }
+    },
+    "M2_3h": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 6,
+        "stride": 1,
+        "degree": 3
+      }
+    },
+    "M3_6h": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 6,
+        "stride": 1,
+        "degree": 3
+      }
+    },
+    "M4_12h": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 4,
+        "stride": 1,
+        "degree": 2
+      }
+    },
+    "H1": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": 2
+      }
+    },
+    "H6": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 8,
+        "stride": 24,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": 1
+      }
+    },
+    "H24": {
+      "Lagrange": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Newton": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "Spline": {
+        "nodes": 4,
+        "stride": 24,
+        "degree": null
+      },
+      "LeastSquares": {
+        "nodes": 6,
+        "stride": 24,
+        "degree": 1
+      }
+    }
+  }
+}
