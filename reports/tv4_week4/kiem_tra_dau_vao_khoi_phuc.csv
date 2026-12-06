@@ -1,0 +1,13 @@
+﻿kich_ban,phuong_phap,so_moc_can_cham,so_moc_co_du_doan,so_moc_thieu,so_moc_thua,gia_tri_goc_khop_data
+M2_3h,Bình phương tối thiểu,90,90,0,0,True
+M2_3h,Lagrange,90,90,0,0,True
+M2_3h,Newton,90,90,0,0,True
+M2_3h,Spline bậc ba,90,90,0,0,True
+M3_6h,Bình phương tối thiểu,90,90,0,0,True
+M3_6h,Lagrange,90,90,0,0,True
+M3_6h,Newton,90,90,0,0,True
+M3_6h,Spline bậc ba,90,90,0,0,True
+M4_12h,Bình phương tối thiểu,96,96,0,0,True
+M4_12h,Lagrange,96,96,0,0,True
+M4_12h,Newton,96,96,0,0,True
+M4_12h,Spline bậc ba,96,96,0,0,True
