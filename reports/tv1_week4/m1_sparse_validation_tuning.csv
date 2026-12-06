@@ -1,0 +1,45 @@
+method,node_count,validation_mae_c,validation_rmse_c,shared_lagrange_newton_mae_c,degree,n_side,selected
+Lagrange,2,0.4,0.5627314339,0.4,,,True
+Newton,2,0.4,0.5627314339,0.4,,,True
+Lagrange,3,0.46484375,0.6419999923,0.46484375,,,False
+Newton,3,0.46484375,0.6419999923,0.46484375,,,False
+Lagrange,4,0.4263975694,0.5778522035,0.4263975694,,,False
+Newton,4,0.4263975694,0.5778522035,0.4263975694,,,False
+Lagrange,5,0.4955770503,0.6488741929,0.4955770503,,,False
+Newton,5,0.4955770503,0.6488741929,0.4955770503,,,False
+Lagrange,6,0.468296441,0.6113817346,0.468296441,,,False
+Newton,6,0.468296441,0.6113817346,0.468296441,,,False
+Lagrange,8,0.5392074515,0.7087490714,0.5392074515,,,False
+Newton,8,0.5392074515,0.7087490714,0.5392074515,,,False
+Lagrange,10,0.8802214669,2.536371062,0.8802214669,,,False
+Newton,10,0.8802214669,2.536371062,0.8802214669,,,False
+Lagrange,12,2.190684488,11.35788361,2.190684488,,,False
+Newton,12,2.190684488,11.35788361,2.190684488,,,False
+Lagrange,16,9.14784194,59.21429436,9.14784194,,,False
+Newton,16,9.14784194,59.21429436,9.14784194,,,False
+Lagrange,20,53.66205194,367.1613202,53.66205194,,,False
+Newton,20,53.66205194,367.1613202,53.66205194,,,False
+Lagrange,24,998.5989013,6912.861149,998.5989013,,,False
+Newton,24,998.5989013,6912.861149,998.5989013,,,False
+Natural cubic spline,,0.4691512565,0.6125050523,,,,True
+Polynomial least squares,,0.4,0.5627314339,,1,1,True
+Polynomial least squares,,0.4884105125,0.6479086043,,1,2,False
+Polynomial least squares,,0.6314671368,0.8048303678,,1,3,False
+Polynomial least squares,,0.8265535959,1.011097709,,1,4,False
+Polynomial least squares,,1.167697022,1.389563247,,1,6,False
+Polynomial least squares,,1.516426213,1.765743162,,1,8,False
+Polynomial least squares,,2.09691465,2.391445555,,1,12,False
+Polynomial least squares,,0.4,0.5627314339,,2,1,False
+Polynomial least squares,,0.4350011778,0.5866284289,,2,2,False
+Polynomial least squares,,0.4181864501,0.5776058466,,2,3,False
+Polynomial least squares,,0.4662859636,0.6053968479,,2,4,False
+Polynomial least squares,,0.5440018489,0.7055207302,,2,6,False
+Polynomial least squares,,0.6280244398,0.8079522081,,2,8,False
+Polynomial least squares,,0.990412019,1.23221429,,2,12,False
+Polynomial least squares,,0.4,0.5627314339,,3,1,False
+Polynomial least squares,,0.4277864583,0.5781725863,,3,2,False
+Polynomial least squares,,0.4173173694,0.5711913729,,3,3,False
+Polynomial least squares,,0.4640114159,0.6000300127,,3,4,False
+Polynomial least squares,,0.5377270244,0.6890390089,,3,6,False
+Polynomial least squares,,0.6301419671,0.8065224827,,3,8,False
+Polynomial least squares,,0.9620166587,1.191373362,,3,12,False

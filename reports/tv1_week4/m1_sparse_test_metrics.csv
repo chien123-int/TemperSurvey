@@ -1,0 +1,5 @@
+method,n_masked,mae_c,rmse_c
+Lagrange,48,0.3385416667,0.4954480296
+Newton,48,0.3385416667,0.4954480296
+Natural cubic spline,48,0.3742821368,0.5216087342
+Polynomial least squares,48,0.3385416667,0.4954480296
