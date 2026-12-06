@@ -58,13 +58,13 @@ Trên 1.661 mốc dùng chung tập nút, hai cách chênh nhau tối đa 2,8·1
 - Một điểm lưới ERA5 (dữ liệu tái phân tích, không phải trạm đo), 120 ngày mùa nóng; tập kiểm tra chỉ 20 ngày và ít biến động hơn tập xác thực, nên sai số trên tập kiểm tra có thể thấp hơn thực tế.
 - Số mẫu nhỏ ở M4 (8 đoạn) và M3 (15 đoạn): chênh lệch MAE vài phần trăm độ giữa các phương pháp có thể không có ý nghĩa thống kê.
 - Các phương pháp dùng nút khác nhau (spline dùng toàn bộ tập; ba phương pháp kia dùng cửa sổ cục bộ; TV3 dự báo với nút cách nhau 24 giờ).
-- Chỉ dùng chuỗi nhiệt độ; thí nghiệm nhiều biến (mưa, mây, độ ẩm) mới chạy trên tập xác thực.
+- Bốn phương pháp chính chỉ dùng chuỗi nhiệt độ; mưa, mây, độ ẩm chỉ được thử trong thí nghiệm phụ nhiều biến.
 
 ## 5. Kết luận
 
 - **Khôi phục:** cả bốn phương pháp khôi phục tốt khoảng thiếu ngắn (MAE < 0,6 °C với khoảng thiếu đến 3 giờ). Phương pháp đơn giản (nội suy tuyến tính, đa thức bậc thấp) là đủ và thường tốt nhất; bình phương tối thiểu có lợi khi khoảng thiếu dài và ổn định hơn.
 - **Dự báo:** nội suy và xấp xỉ đa thức không phù hợp để dự báo nhiệt độ xa hơn vài giờ, vì bản chất là ngoại suy. Mốc "cùng giờ hôm trước" khai thác chu kỳ ngày đêm tốt hơn.
-- **Hướng mở rộng:** dùng hàm cơ sở có chu kỳ 24 giờ trong bình phương tối thiểu (dạng $A + B\cos\frac{2\pi t}{24} + C\sin\frac{2\pi t}{24}$, cùng kỹ thuật ở Chương 5); hoàn thiện mô hình nhiều biến. Trên tập xác thực, bản chỉ dùng lịch sử nhiệt độ (gồm nhiệt độ cùng giờ hôm trước) đã đạt MAE 0,50/1,10/1,14 °C, thấp hơn cả hai mốc đối chiếu – cần chấm trên tập kiểm tra trước khi kết luận.
+- **Hướng mở rộng:** dùng hàm cơ sở có chu kỳ 24 giờ trong bình phương tối thiểu (dạng $A + B\cos\frac{2\pi t}{24} + C\sin\frac{2\pi t}{24}$, cùng kỹ thuật ở Chương 5); hoàn thiện mô hình nhiều biến. Thí nghiệm phụ của TV4 (Tuần 3) đã cho thấy hướng này đúng: bình phương tối thiểu nhiều biến dùng lịch sử nhiệt độ, gồm nhiệt độ cùng giờ hôm trước, đạt MAE 0,488 / 1,058 / 1,102 °C trên tập kiểm tra, thấp hơn mốc đối chiếu tốt nhất khoảng 14% / 5% / 2%. Hệ số học được cho thấy mô hình tự pha trộn "giữ nguyên" và "cùng giờ hôm trước" theo tầm dự báo. Thêm mưa, mây, độ ẩm không có lợi rõ. Mô hình học từ 80 ngày dữ liệu nên chỉ là thí nghiệm phụ; ở tầm 24 giờ mức hơn 2% chưa vượt dao động giữa các ngày. Chi tiết ở mục 9–10 của `notebooks/tv4_least_squares.ipynb`.
 
 ## 6. Nguồn số liệu
 
@@ -75,4 +75,4 @@ Trên 1.661 mốc dùng chung tập nút, hai cách chênh nhau tối đa 2,8·1
 | Lagrange – Newton | `reports/tv4_week4/doi_chieu_lagrange_newton.csv` |
 | Hình đoạn sai số lớn nhất | `reports/tv2_week4/week4_worst_segment_reconstruction.png` |
 | Chu kỳ ngày đêm | `reports/hinh2_trung_binh_theo_gio.png` |
-| Thí nghiệm nhiều biến (tập xác thực) | `notebooks/tv4_least_squares.ipynb` |
+| Thí nghiệm nhiều biến (tập xác thực và kiểm tra) | `notebooks/tv4_least_squares.ipynb`, mục 7, 9, 10 |
