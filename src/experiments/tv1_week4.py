@@ -185,10 +185,10 @@ def run_test(data_root: Path, output_dir: Path) -> tuple[pd.DataFrame, pd.DataFr
         observed, mask, queries, selected["least_squares_degree"], selected["least_squares_n_side"]
     )
     predictions = {
-        "lagrange_predicted_c": lagrange,
-        "newton_predicted_c": newton,
-        "natural_cubic_spline_predicted_c": spline,
-        "least_squares_predicted_c": least_squares,
+        "lagrange": lagrange,
+        "newton": newton,
+        "spline": spline,
+        "least_squares": least_squares,
     }
     if any(values.size != 48 or not np.isfinite(values).all() for values in predictions.values()):
         raise ValueError("Mỗi phương pháp phải trả đúng 48 dự đoán hữu hạn")
@@ -196,7 +196,10 @@ def run_test(data_root: Path, output_dir: Path) -> tuple[pd.DataFrame, pd.DataFr
 
     truth = read_scoring_truth(clean_path, frame["timestamp"], mask)
     result = pd.DataFrame({"timestamp": frame.loc[mask, "timestamp"].to_numpy(),
-                           "actual_temperature_c": truth, **predictions})
+                           "actual_C": truth, **predictions})
+    expected_columns = ["timestamp", "actual_C", "lagrange", "newton", "spline", "least_squares"]
+    if result.columns.tolist() != expected_columns:
+        raise ValueError(f"Schema CSV không hợp lệ: {result.columns.tolist()}")
     if len(result) != 48 or result.isna().any().any():
         raise ValueError("CSV kết quả phải có đúng 48 hàng không thiếu dữ liệu")
 
@@ -209,7 +212,7 @@ def run_test(data_root: Path, output_dir: Path) -> tuple[pd.DataFrame, pd.DataFr
     output_dir.mkdir(parents=True, exist_ok=True)
     tuning.to_csv(output_dir / "m1_sparse_validation_tuning.csv", index=False,
                   float_format="%.10g", lineterminator="\n")
-    result.to_csv(output_dir / "m1_sparse_test_predictions.csv", index=False,
+    result.to_csv(output_dir / "m1_predictions.csv", index=False,
                   float_format="%.10g", lineterminator="\n")
     metrics.to_csv(output_dir / "m1_sparse_test_metrics.csv", index=False,
                    float_format="%.10g", lineterminator="\n")

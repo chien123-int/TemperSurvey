@@ -1,4 +1,4 @@
-timestamp,actual_temperature_c,lagrange_predicted_c,newton_predicted_c,natural_cubic_spline_predicted_c,least_squares_predicted_c
+timestamp,actual_C,lagrange,newton,spline,least_squares
 2026-07-12 17:00:00,29.9,31.4,31.4,31.46518266,31.4
 2026-07-13 00:00:00,28.2,28.45,28.45,28.44662682,28.45
 2026-07-13 11:00:00,33.4,33.5,33.5,34.38638727,33.5
