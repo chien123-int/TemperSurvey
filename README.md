@@ -41,5 +41,6 @@ Trong thực nghiệm chính, cả bốn phương pháp dùng chung chuỗi nhi�
 - **Khôi phục:** dùng cùng vị trí bị che cho cả bốn phương pháp. Thử điểm thiếu rời rạc và đoạn thiếu 3, 6, 12 giờ.
 - **Dự báo:** tại mỗi mốc, chỉ dùng dữ liệu đã biết đến mốc đó. Dự báo trước 1, 6 và 24 giờ, rồi đối chiếu với cách giữ nguyên nhiệt độ hiện tại và lấy nhiệt độ cùng giờ hôm trước.
 - **Đánh giá:** tính MAE và RMSE theo °C. Báo cáo độ biến động sai số riêng cho từng bài toán và từng khoảng dự báo.
+- **Tổng hợp Tuần 4:** mở [notebook chung của TV5](notebooks/tv5_tuan4.ipynb) để chạy lại và xem [bảng sai số, kiểm tra đầu vào và biểu đồ](reports/tv5_week4/).
 
 Repo này là bản khởi tạo. Các thành viên bổ sung dữ liệu, code và kết quả theo phần việc của mình.
