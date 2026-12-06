@@ -1,6 +1,6 @@
 # Bàn giao TV4 – Tuần 4: dữ liệu mặt nạ và kết quả chấm
 
-Tài liệu này tóm tắt những gì cả nhóm cần biết sau phần việc của TV4: bộ mặt nạ khôi phục đã được sinh lại, quy ước chấm sai số, kết quả Tuần 4 trên tập kiểm tra và các việc còn treo. Cập nhật ngày 06/12/2026.
+Tài liệu này tóm tắt những gì cả nhóm cần biết sau phần việc của TV4: bộ mặt nạ khôi phục đã được sinh lại, quy ước chấm sai số, kết quả Tuần 4 trên tập kiểm tra và các việc còn treo. Cập nhật ngày 06/12/2026, sau khi đã có đủ kết quả của TV1, TV2 và TV3.
 
 ## 1. Dữ liệu mặt nạ đã được sinh lại
 
@@ -43,15 +43,16 @@ python src/data/make_masks.py
 
 ## 3. Kết quả Tuần 4 trên tập kiểm tra
 
-Nguồn số liệu:
-- Khôi phục: `reports/tv2_week4/point_predictions.csv` (TV2, đã có trên `main`).
-- Dự báo: `reports/tv3_forecast_results.csv` (TV3, nhánh `tv3-tuan4-forecast`, commit `b612037`, **chưa ghép vào `main`**).
-- M1 (TV1): **chưa có**.
+Nguồn số liệu (đều đã có trên `main`):
+- Khôi phục M1: `reports/tv1_week4/m1_predictions.csv` (TV1, PR #11).
+- Khôi phục M2–M4: `reports/tv2_week4/point_predictions.csv` (TV2, PR #8).
+- Dự báo: `reports/tv3_forecast_results.csv` (TV3, PR #6).
 
 **Khôi phục – MAE (°C)**
 
 | Kịch bản | Lagrange = Newton | Spline bậc ba | Bình phương tối thiểu |
 |---|---|---|---|
+| M1 – điểm rời rạc | **0,339** | 0,374 | **0,339** |
 | M2 – 3 giờ | **0,478** | 0,556 | 0,490 |
 | M3 – 6 giờ | 0,821 | 0,828 | **0,712** |
 | M4 – 12 giờ | **1,047** | 1,188 | 1,155 |
@@ -67,31 +68,47 @@ Nguồn số liệu:
 RMSE, MaxAE, số mẫu và độ ổn định đầy đủ nằm trong `reports/tv4_week4/`.
 
 **Những điểm chính**
-- Sai số khôi phục tăng theo độ dài đoạn thiếu. Không có phương pháp thắng ở mọi kịch bản. Bình phương tối thiểu ổn định nhất theo đoạn ở M2 và M4.
-- Spline có MAE cao nhất ở cả ba kịch bản khôi phục.
+- Sai số khôi phục tăng theo độ dài khoảng thiếu: MAE tốt nhất khoảng 0,34 °C (điểm rời rạc), 0,48 °C (3 giờ), 0,71 °C (6 giờ) và 1,05 °C (12 giờ). Không có phương pháp thắng ở mọi kịch bản. Bình phương tối thiểu ổn định nhất theo đoạn ở M2 và M4.
+- Spline có MAE cao nhất ở cả bốn kịch bản khôi phục.
 - Đoạn 13/07, 08:00–19:00 (M4) khó với mọi phương pháp, MAE từ 2,5 đến 3,3 °C. Đây là ca sai số lớn nên đưa vào báo cáo.
 - Khi dự báo, **không phương pháp nào thắng cách đối chiếu đơn giản**. Trong bốn phương pháp, bình phương tối thiểu tốt nhất và ổn định nhất ở tầm 6 và 24 giờ.
-- Lagrange và Newton chênh nhau tối đa **2,8·10⁻¹⁴ °C** trên 1.613 mốc. Mức này chỉ là sai số làm tròn, khớp với lý thuyết: hai công thức cho cùng một đa thức nội suy.
-- MAE và RMSE do TV4 tính lại khớp với `reports/tv2_week4/test_summary.csv` và với bảng tóm tắt trong `reports/tv3_tuan4.md`.
+- Lagrange và Newton chênh nhau tối đa **2,8·10⁻¹⁴ °C** trên 1.661 mốc. Mức này chỉ là sai số làm tròn, khớp với lý thuyết: hai công thức cho cùng một đa thức nội suy.
+- MAE và RMSE do TV4 tính lại khớp với số các thành viên tự báo cáo: `reports/tv1_week4/m1_sparse_test_metrics.csv`, `reports/tv2_week4/test_summary.csv` và bảng tóm tắt trong `reports/tv3_tuan4.md`.
 
 **Cần ghi rõ trong báo cáo (phần phương pháp và hạn chế)**
 - Ở bài khôi phục, spline dùng mọi giờ đã biết của cả tập, còn Lagrange, Newton và bình phương tối thiểu chỉ dùng vài giờ quanh mỗi đoạn che.
-- Ở M2 và M3, Newton và Lagrange tốt nhất với `k=2`, tức là nội suy tuyến tính. Dùng nhiều nút hơn thì đa thức dao động mạnh hơn (hiện tượng Runge).
+- Ở M1, M2 và M3, Newton và Lagrange tốt nhất với `k=2`, tức là nội suy tuyến tính. Dùng nhiều nút hơn thì đa thức dao động mạnh hơn (hiện tượng Runge).
+- Ở M1, Lagrange, Newton và bình phương tối thiểu cho kết quả trùng nhau ở mọi điểm, vì tham số chọn trên tập xác thực (2 nút; bậc 1 với 1 điểm mỗi phía) biến cả ba thành nội suy tuyến tính giữa hai giờ liền kề.
 - Ở tầm 24 giờ, Lagrange, Newton và spline cho kết quả trùng nhau do cấu hình nút của TV3 (nút cách nhau 24 giờ).
 
 ## 4. Việc còn treo
 
 | Ai | Việc |
 |---|---|
-| **TV1** | Lưu kết quả M1 vào `reports/tv1_week4/m1_predictions.csv`. File gồm một cột thời gian (`timestamp`), một cột nhiệt độ gốc (`gia_tri_that` hoặc `actual_C`) và mỗi phương pháp một cột (`lagrange`, `newton`, `spline`, `least_squares`). Dạng dài như file của TV2 cũng được. |
-| **TV3** | Ghép nhánh `tv3-tuan4-forecast` vào `main`. Nếu chạy lại phần chấm khi chưa có `reports/tv3_forecast_results.csv`, phần dự báo sẽ bị bỏ qua và bảng dự báo bị xoá để không để lại số cũ. |
 | **TV5** | Lấy bảng và ghi chú trong `reports/tv4_week4/` cho notebook chung và biểu đồ. Đoạn 13/07 (M4) là ca sai số lớn có thể minh hoạ. |
-| **TV4** | Sửa import trong `tests/test_least_squares.py` và `notebooks/tv4_least_squares.ipynb` từ `src.methods.least_squares` thành `src.methods.tv4.least_squares` (tương tự với `least_squares_multivariate`), vì hai file đã được chuyển vào `src/methods/tv4/`. Chưa sửa thì hai file này báo lỗi khi chạy, ảnh hưởng bộ file nộp ở Tuần 5. |
+| **TV4 (Tuần 5)** | Ghi vào hướng dẫn chạy lại hai điểm ở mục 5: script của TV1 chạy dạng module, và kiểm thử của TV2 cần thêm `src/methods/tv2_newton` vào đường dẫn tìm module. |
 | **Cả nhóm** | Dùng cùng quy ước độ ổn định (`ddof=1`, theo đoạn hoặc theo ngày như mục 2) để số trong báo cáo và slide khớp nhau. |
 
 ## 5. Chạy lại
 
-Từ thư mục gốc repo, cài `pandas`, `numpy`, `matplotlib` và `jupyter`, rồi chạy:
+Từ thư mục gốc repo, cài `pandas`, `numpy`, `matplotlib`, `jupyter` và `pytest`.
+
+Kết quả chi tiết của từng thành viên (chỉ cần khi muốn sinh lại):
+
+```powershell
+python -m src.experiments.tv1_week4          # TV1 – M1; phải chạy dạng module
+python run_week4_reconstruction.py           # TV2 – M2, M3, M4
+python src/experiments/tv3_forecast.py       # TV3 – dự báo
+```
+
+Kiểm thử toàn bộ repo (kiểm thử của TV2 cần thư mục của Newton trong đường dẫn tìm module):
+
+```powershell
+$env:PYTHONPATH = "src/methods/tv2_newton"
+python -m pytest tests -q
+```
+
+Phần chấm của TV4:
 
 ```powershell
 python src/experiments/tv4_week4.py

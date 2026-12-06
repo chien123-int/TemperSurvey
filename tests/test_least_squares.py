@@ -11,11 +11,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.methods.least_squares import (  # noqa: E402
+from src.methods.tv4.least_squares import (  # noqa: E402
     fit_basis, fit_polynomial, forecast_from_origin, gauss_solve,
     least_squares_predict, masked_runs, polynomial_predictor, reconstruct_gaps,
 )
-from src.methods.least_squares_multivariate import (  # noqa: E402
+from src.methods.tv4.least_squares_multivariate import (  # noqa: E402
     fit_multivariate, temperature_lags,
 )
 

@@ -221,7 +221,12 @@ def reconstruction_table(long: pd.DataFrame, data: Path) -> pd.DataFrame:
             rows.append(row)
     t = pd.DataFrame(rows)
     t["_o"] = t["phuong_phap"].map({m: i for i, m in enumerate(METHOD_ORDER)})
-    return t.sort_values(["kich_ban", "_o"]).drop(columns="_o").reset_index(drop=True)
+    t = t.sort_values(["kich_ban", "_o"]).drop(columns="_o").reset_index(drop=True)
+    # Thứ tự cột cố định, không phụ thuộc kịch bản nào được đọc trước (M1 không có cột theo đoạn)
+    cols = ["kich_ban", "phuong_phap", "so_mau", "MAE", "RMSE", "MaxAE",
+            "so_doan", "do_lech_chuan_MAE_theo_doan", "MAE_doan_tot_nhat", "MAE_doan_te_nhat", "doan_te_nhat",
+            "so_ngay", "do_lech_chuan_MAE_theo_ngay", "MAE_ngay_tot_nhat", "MAE_ngay_te_nhat", "ngay_te_nhat"]
+    return t.reindex(columns=cols)
 
 
 def forecast_table(long: pd.DataFrame) -> pd.DataFrame:
