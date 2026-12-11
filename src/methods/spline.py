@@ -83,12 +83,19 @@ if __name__ == "__main__":
     nhiet = df["Temperature_2m"].to_numpy(dtype=float)
     che_het = df["mask"].astype(str).str.upper().to_numpy() == "TRUE"
 
-    # ca 1: khôi phục đoạn 3 giờ bị che 23/06/2026 02:00-04:00 (mask=True trong M2_3h)
-    i0 = df.index[df["thoigian"] == "2026-06-23 02:00"][0]
+    # ca 1: tự động tìm đoạn 3 giờ bị che liên tiếp đầu tiên (mask=True trong M2_3h)
+    i0 = None
+    for i in range(len(df) - 2):
+        if che_het[i] and che_het[i + 1] and che_het[i + 2]:
+            if (i == 0 or not che_het[i - 1]) and (i + 3 == len(df) or not che_het[i + 3]):
+                i0 = i
+                break
+    if i0 is None:
+        raise ValueError("Không tìm thấy đoạn 3 giờ bị che liên tiếp trong M2_3h.csv")
     che = [i0, i0 + 1, i0 + 2]
     assert all(che_het[che]), "đoạn này phải là đoạn bị che"
     # dùng 12 giờ đã biết (mask=False) mỗi phía
-    biet = [i for i in range(max(0, i0 - 12), i0 + 3 + 12) if not che_het[i]]
+    biet = [i for i in range(max(0, i0 - 12), min(len(df), i0 + 3 + 12)) if not che_het[i]]
     kh = noi_suy_spline(gio[biet], nhiet[biet], gio[che])
     that = sach["Temperature_2m"].to_numpy(dtype=float)[che]
     sai_so = kh - that
