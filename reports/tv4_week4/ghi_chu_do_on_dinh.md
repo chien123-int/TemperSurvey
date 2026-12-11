@@ -4,6 +4,7 @@
 
 ## Khôi phục
 
+- **M1_sparse** (48 giờ): MAE thấp nhất là Lagrange = Newton = Bình phương tối thiểu (0.339); ổn định nhất theo ngày là Lagrange = Newton = Bình phương tối thiểu (độ lệch chuẩn 0.329). Ngày khó nhất là 2026-07-12: Spline bậc ba có MAE 1.565.
 - **M2_3h** (90 giờ): MAE thấp nhất là Lagrange = Newton (0.478); ổn định nhất theo đoạn là Bình phương tối thiểu (độ lệch chuẩn 0.370). Đoạn khó nhất bắt đầu lúc 2026-07-22 14:00:00: Spline bậc ba có MAE 1.910.
 - **M3_6h** (90 giờ): MAE thấp nhất là Bình phương tối thiểu (0.712); ổn định nhất theo đoạn là Spline bậc ba (độ lệch chuẩn 0.310). Đoạn khó nhất bắt đầu lúc 2026-07-22 03:00:00: Lagrange = Newton có MAE 1.817.
 - **M4_12h** (96 giờ): MAE thấp nhất là Lagrange = Newton (1.047); ổn định nhất theo đoạn là Bình phương tối thiểu (độ lệch chuẩn 0.647). Đoạn khó nhất bắt đầu lúc 2026-07-13 08:00:00: Spline bậc ba có MAE 3.265.
@@ -17,12 +18,8 @@
 
 ## Lagrange và Newton
 
-Trên cùng tập nút, hai cách chênh nhau tối đa 2.8e-14 °C trên 1613 mốc. Mức này chỉ là sai số làm tròn số thực của máy tính, khớp với lý thuyết: hai công thức cho cùng một đa thức nội suy.
+Trên cùng tập nút, hai cách chênh nhau tối đa 2.8e-14 °C trên 1661 mốc. Mức này chỉ là sai số làm tròn số thực của máy tính, khớp với lý thuyết: hai công thức cho cùng một đa thức nội suy.
 
 ## Mốc thiếu dự đoán
 
 Không có: mọi phương pháp đều có dự đoán ở đúng các mốc cần chấm.
-
-## Còn thiếu
-
-Chưa có kết quả của: TV1.

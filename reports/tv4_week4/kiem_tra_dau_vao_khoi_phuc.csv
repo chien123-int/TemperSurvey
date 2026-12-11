@@ -1,4 +1,8 @@
 ﻿kich_ban,phuong_phap,so_moc_can_cham,so_moc_co_du_doan,so_moc_thieu,so_moc_thua,gia_tri_goc_khop_data
+M1_sparse,Bình phương tối thiểu,48,48,0,0,True
+M1_sparse,Lagrange,48,48,0,0,True
+M1_sparse,Newton,48,48,0,0,True
+M1_sparse,Spline bậc ba,48,48,0,0,True
 M2_3h,Bình phương tối thiểu,90,90,0,0,True
 M2_3h,Lagrange,90,90,0,0,True
 M2_3h,Newton,90,90,0,0,True
